@@ -196,6 +196,24 @@
 </ul>
 <p><strong>Sources:</strong> USDA NASS, NOAA nClimDiv.</p>
 </div>
+<aside class="notes">
+<p>My interest in this topic comes partly from my work with Cornell Small Farms and a broader interest in how data can help inform agricultural practices.</p>
+<p>A colleague who produces maple syrup in New York once mentioned that warmer, delayed winters had affected his yields. That was anecdotal, but it made me curious about whether there was a measurable relationship.</p>
+<p>Maple sap flow depends on freeze-thaw cycles, so changes in seasonal temperature could affect production. It also connects to broader questions about climate change and agriculture.</p>
+<p>My research question was: Does February-through-April average temperature predict maple syrup yield per tap across seven U.S. states from 2001 to 2026, after accounting for year and state?</p>
+<p>The response variable is maple syrup yield per tap, measured in gallons. My primary explanatory variable is average February-through-April temperature. I also included year to account for changes over time, and state as a categorical variable to account for differences between states.</p>
+<p>The data covers seven states; Maine, Michigan, New Hampshire, New York, Pennsylvania, Vermont, and Wisconsin over 26 years, for 182 state-year observations. Yield data came from USDA’s National Agricultural Statistics Service, and temperature data came from NOAA</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="summary-statistics" class="slide level2 center">
 <h2>Summary statistics</h2>
@@ -219,6 +237,22 @@
 <li><p>Vermont (0.298 gal/tap) and Wisconsin (0.286 gal/tap) had the highest average yields, while Pennsylvania had the lowest (0.204 gal/tap).</p></li>
 <li><p>Wisconsin had the greatest variability in yield (SD: 0.110 gal/tap), roughly twice that of most other states.</p></li>
 </ul>
+<aside class="notes">
+<p>Before running the regression, I looked at the average temperature and yield in each state.</p>
+<p>Pennsylvania had the warmest average at 38.7 degrees Fahrenheit, while Maine had the coldest, at 28.5 degrees.</p>
+<p>For yield, Vermont and Wisconsin had the highest averages, at about 0.30 and 0.29 gallons per tap. Pennsylvania had the lowest average, at about 0.20 gallons per tap. Wisconsin’s yields were also the most variable, with roughly twice the standard deviation of most other states.</p>
+<p>The states differ in both climate and baseline production, which is one reason state is included in the regression model.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="average-temperature-vs.-maple-syrup-yield" class="slide level2 center">
 <h2>Average temperature vs.&nbsp;maple syrup yield</h2>
@@ -226,6 +260,22 @@
 <img data-src="DATA606DataProjectPresentation_files/figure-revealjs/unnamed-chunk-3-1.png" width="864" class="r-stretch"><ul>
 <li>The relationship between temperature and yield was weak and inconsistent across states: five showed slightly positive trends, while Michigan and Wisconsin showed negative trends. This motivated using multiple regression to account for year and state.</li>
 </ul>
+<aside class="notes">
+<p>This scatterplot looks at the relationship between average February-through-April temperature and yield, with a separate trend line for each state.</p>
+<p>At first glance, the relationships are not very consistent. Five states show slightly positive trends, while Michigan and Wisconsin show negative trends.</p>
+<p>This is interesting because the overall relationship is not immediately obvious from the raw data.</p>
+<p>However, this plot does not account for changes over time or differences in baseline yield between states. That is why I moved beyond the individual trend lines and used multiple linear regression.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="maple-syrup-yield-over-time" class="slide level2 center">
 <h2>Maple syrup yield over time</h2>
@@ -233,6 +283,22 @@
 <img data-src="DATA606DataProjectPresentation_files/figure-revealjs/unnamed-chunk-4-1.png" width="864" class="r-stretch"><ul>
 <li>Yield generally increased across all seven states from 2001 to 2026, with states often rising and falling together. After 2012, yields diverged more, with Wisconsin reaching higher levels and Pennsylvania remaining lower.</li>
 </ul>
+<aside class="notes">
+<p>Next, I looked at how maple syrup yield changed over the study period.</p>
+<p>Overall, yield generally increased across all seven states between 2001 and 2026. There are also periods when several states appear to rise and fall around the same time, which could suggest shared influences.</p>
+<p>After around 2012, the differences between states become more noticeable. Wisconsin reaches some higher yield levels, while Pennsylvania generally remains lower.</p>
+<p>The important takeaway is that yield changed over time, which reinforces why year should be included in the regression rather than looking at temperature alone.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="average-temperature-over-time" class="slide level2 center">
 <h2>Average temperature over time</h2>
@@ -240,6 +306,21 @@
 <img data-src="DATA606DataProjectPresentation_files/figure-revealjs/unnamed-chunk-5-1.png" width="864" class="r-stretch"><ul>
 <li>February–April temperatures fluctuated year to year without a comparable long-term upward trend, while yield generally increased. This suggests that other factors beyond seasonal average temperature may contribute to the increase in yield.</li>
 </ul>
+<aside class="notes">
+<p>Temperatures fluctuate from year to year, but there isn’t a comparable long-term upward trend across these states.</p>
+<p>Yield generally increased over time, while average seasonal temperature did not.</p>
+<p>This suggests that the increase in yield cannot be explained by changes in average February-through-April temperature alone. Other environmental, biological, or production-related factors may also be involved.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="multiple-linear-regression" class="slide level2 center">
 <h2>Multiple linear regression</h2>
@@ -280,20 +361,65 @@ F-statistic: 49.64 on 8 and 173 DF,  p-value: &lt; 0.00000000000000022</code></p
 <li><p>The model explains approximately 69.7% of the variation in yield per tap (adjusted R² = 0.683).</p></li>
 </ul>
 </div>
+<aside class="notes">
+<p>To test this formally, I used a multiple linear regression. Yield per tap was the response, and temperature, year, and state were the predictors.</p>
+<p>The main hypothesis was whether temperature had a statistically significant relationship with yield after accounting for year and state.</p>
+<p>The temperature coefficient was about negative 0.0036, with a p-value of about 0.0008. So for each one-degree increase in average February-through-April temperature, the model estimates a decrease of about 0.0036 gallons per tap. Since the p-value is well below 0.05. There is a statistically significant negative association.</p>
+<p>Year had a coefficient of about 0.0073, also with a p-value below 0.001. That means yield increased by about 0.0073 gallons per tap per year.</p>
+<p>Together, temperature, year, and state explain about 69.7% of the variation in yield, with an adjusted R-squared of 0.683. The overall model was also significant, with an F-statistic of 49.6 and a p-value below 0.001</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="model-fit-diagnostics-and-additional-testing" class="slide level2 center">
 <h2>Model fit, diagnostics and additional testing</h2>
-<div style="font-size: 0.75em;">
+<div style="font-size: 0.65em;">
 <p><strong>Confidence intervals:</strong></p>
 <ul>
 <li>The 95% confidence intervals for temperature and year both exclude zero, supporting the significant associations found in the regression.</li>
 </ul>
 <p><strong>Model diagnostics:</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="DATA606DataProjectPresentation_files/figure-revealjs/unnamed-chunk-7-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
 <ul>
 <li><p>Residual plots showed no major patterns suggesting problems with linearity or constant variance.</p></li>
 <li><p>The Q-Q plot showed some departures from normality in the tails.</p></li>
 <li><p>Three unusual observations were identified in Wisconsin, but they were within the state’s observed yield range.</p></li>
 </ul>
+</div>
+<aside class="notes">
+<p>The 95% confidence interval for temperature runs from about negative 0.0056 to negative 0.0015. The interval for year is entirely above zero. Neither includes zero, which is consistent with the regression results.</p>
+<p>The residual plots showed no major patterns, so linearity and constant variance look reasonable. The Q-Q plot showed some departure from normality in the tails, which is a minor limitation. Three Wisconsin observations were flagged as unusual, but they were within Wisconsin’s observed range, so I kept them.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="model-fit-diagnostics-and-additional-testing-contd" class="slide level2 center">
+<h2>Model fit, diagnostics and additional testing (cont’d)</h2>
+<div style="font-size: 0.75em;">
 <p><strong>State-specific temperature effects:</strong></p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -311,6 +437,19 @@ Model 2: gal_tap ~ avg_temp * state + year
 <li><p>The interaction terms did not significantly improve model fit (F = 0.75, p = 0.610), so the simpler model with a common temperature slope was retained.</p></li>
 </ul>
 </div>
+<aside class="notes">
+<p>Finally, I tested whether the temperature effect differs by state. I compared my model to one with a separate temperature slope for each state. The null hypothesis was that the slopes are the same across states. The comparison gave an F of 0.75 and a p-value of 0.61. So there’s no evidence that the slopes differ, and I kept the original model.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="conclusion" class="slide level2 center">
 <h2>Conclusion</h2>
@@ -321,6 +460,22 @@ Model 2: gal_tap ~ avg_temp * state + year
 <li><p>The estimated reduction of 0.0036 gal/tap per 1°F increase is relatively small per tap (approximately one tablespoon).</p></li>
 <li><p>However, the cumulative difference could be more meaningful across larger operations with thousands of taps.</p></li>
 </ul>
+<aside class="notes">
+<p>Back to the research question: after accounting for year and state, February-through-April average temperature had a statistically significant negative association with yield per tap. That association didn’t differ significantly across states.</p>
+<p>At the same time, yield rose over the period while temperature didn’t follow a similar trend. So temperature is one factor, but does not explain the full pattern in maple syrup production.</p>
+<p>In practical terms, 0.0036 gallons per tap per degree is small, about one tablespoon. But across an operation with thousands of taps, it adds up.</p>
+<p>What I find valuable is that data can help test something producers first notice from experience.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="limitations-and-future-research" class="slide level2 center">
 <h2>Limitations and future research</h2>
@@ -332,6 +487,22 @@ Model 2: gal_tap ~ avg_temp * state + year
 <li><p>Incorporate temperatures preceding the sugaring season.</p></li>
 <li><p>Explore additional environmental and production related factors, including the economic implications of yield changes.</p></li>
 </ul>
+<aside class="notes">
+<p>There are a few limitations.</p>
+<p>Average seasonal temperature is a broad measure. It doesn’t capture the timing or frequency of freeze-thaw cycles, which matter most for sap flow. The model also leaves out factors like precipitation, tree condition, and tapping practices. And because this is an observational study, it shows association, not causation.</p>
+<p>For future work, I’d look at freeze-thaw frequency and timing directly, include temperatures from before the sugaring season, and explore other environmental and production factors, including the economic impact on producers.</p>
+<p>Overall, this project found evidence of a relationship between seasonal temperature and maple syrup yield, while also showing that production depends on many interacting factors. Thank you.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="thank-you" class="slide level2 center">
 <h2>Thank you</h2>

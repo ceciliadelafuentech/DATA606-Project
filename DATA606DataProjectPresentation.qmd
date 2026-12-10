@@ -124,7 +124,6 @@ maple_analysis <- yield %>%
 ## Abstract
 
 ::: {style="font-size: 0.75em;"}
-
 <br><br>
 
 This study examines the relationship between February–April average temperature and maple syrup yield per tap across seven U.S. states from 2001 to 2026. Annual yield data from the USDA National Agricultural Statistics Service (NASS) were combined with statewide monthly temperature data from NOAA, producing 182 state-year observations.
@@ -132,13 +131,11 @@ This study examines the relationship between February–April average temperatur
 A multiple linear regression model was used to assess the association between average temperature and yield while accounting for differences in year and state. Average temperature had a statistically significant negative association with yield, while year had a statistically significant positive association. The model explained approximately 69.7% of the variation in yield per tap.
 
 Yield increased over the study period, while average temperatures fluctuated without a comparable long-term trend. This suggests that average temperature alone does not explain changes in maple syrup yield over time. Because this is an observational study, the findings indicate associations rather than causation. Future research incorporating freeze-thaw patterns, temperatures preceding the sugaring season, and other environmental and production-related factors could provide a more complete understanding of how climate variability relates to maple syrup production.
-
 :::
 
 ## Overview
 
 ::: {style="font-size: 0.75em;"}
-
 <br>
 
 **Does February–April average temperature predict maple syrup yield per tap across seven U.S. states from 2001–2026, after accounting for differences in year and state?**
@@ -162,7 +159,20 @@ Yield increased over the study period, while average temperatures fluctuated wit
 - State: Categorical variable identifying the seven states
 
 **Sources:** USDA NASS, NOAA nClimDiv.
+:::
 
+::: notes
+My interest in this topic comes partly from my work with Cornell Small Farms and a broader interest in how data can help inform agricultural practices.
+
+A colleague who produces maple syrup in New York once mentioned that warmer, delayed winters had affected his yields. That was anecdotal, but it made me curious about whether there was a measurable relationship.
+
+Maple sap flow depends on freeze-thaw cycles, so changes in seasonal temperature could affect production. It also connects to broader questions about climate change and agriculture.
+
+My research question was: Does February-through-April average temperature predict maple syrup yield per tap across seven U.S. states from 2001 to 2026, after accounting for year and state?
+
+The response variable is maple syrup yield per tap, measured in gallons. My primary explanatory variable is average February-through-April temperature. I also included year to account for changes over time, and state as a categorical variable to account for differences between states.
+
+The data covers seven states; Maine, Michigan, New Hampshire, New York, Pennsylvania, Vermont, and Wisconsin over 26 years, for 182 state-year observations. Yield data came from USDA's National Agricultural Statistics Service, and temperature data came from NOAA
 :::
 
 ## Summary statistics
@@ -189,6 +199,16 @@ maple_analysis %>%
 
 - Wisconsin had the greatest variability in yield (SD: 0.110 gal/tap), roughly twice that of most other states.
 
+::: notes
+Before running the regression, I looked at the average temperature and yield in each state.
+
+Pennsylvania had the warmest average at 38.7 degrees Fahrenheit, while Maine had the coldest, at 28.5 degrees.
+
+For yield, Vermont and Wisconsin had the highest averages, at about 0.30 and 0.29 gallons per tap. Pennsylvania had the lowest average, at about 0.20 gallons per tap. Wisconsin's yields were also the most variable, with roughly twice the standard deviation of most other states.
+
+The states differ in both climate and baseline production, which is one reason state is included in the regression model.
+:::
+
 ## Average temperature vs. maple syrup yield
 
 ```{r}
@@ -212,6 +232,16 @@ ggplot(maple_analysis,
 
 - The relationship between temperature and yield was weak and inconsistent across states: five showed slightly positive trends, while Michigan and Wisconsin showed negative trends. This motivated using multiple regression to account for year and state.
 
+::: notes
+This scatterplot looks at the relationship between average February-through-April temperature and yield, with a separate trend line for each state.
+
+At first glance, the relationships are not very consistent. Five states show slightly positive trends, while Michigan and Wisconsin show negative trends.
+
+This is interesting because the overall relationship is not immediately obvious from the raw data.
+
+However, this plot does not account for changes over time or differences in baseline yield between states. That is why I moved beyond the individual trend lines and used multiple linear regression.
+:::
+
 ## Maple syrup yield over time
 
 ```{r}
@@ -232,6 +262,16 @@ ggplot(maple_analysis, aes(x = year, y = gal_tap, color = state)) +
 ```
 
 - Yield generally increased across all seven states from 2001 to 2026, with states often rising and falling together. After 2012, yields diverged more, with Wisconsin reaching higher levels and Pennsylvania remaining lower.
+
+::: notes
+Next, I looked at how maple syrup yield changed over the study period.
+
+Overall, yield generally increased across all seven states between 2001 and 2026. There are also periods when several states appear to rise and fall around the same time, which could suggest shared influences.
+
+After around 2012, the differences between states become more noticeable. Wisconsin reaches some higher yield levels, while Pennsylvania generally remains lower.
+
+The important takeaway is that yield changed over time, which reinforces why year should be included in the regression rather than looking at temperature alone.
+:::
 
 ## Average temperature over time
 
@@ -254,10 +294,17 @@ ggplot(maple_analysis, aes(x = year, y = avg_temp, color = state)) +
 
 - February–April temperatures fluctuated year to year without a comparable long-term upward trend, while yield generally increased. This suggests that other factors beyond seasonal average temperature may contribute to the increase in yield.
 
+::: notes
+Temperatures fluctuate from year to year, but there isn't a comparable long-term upward trend across these states.
+
+Yield generally increased over time, while average seasonal temperature did not.
+
+This suggests that the increase in yield cannot be explained by changes in average February-through-April temperature alone. Other environmental, biological, or production-related factors may also be involved.
+:::
+
 ## Multiple linear regression
 
 ::: {style="font-size: 0.75em;"}
-
 **Model:** Yield per tap = β₀ + β₁ (Avg. temperature) + β₂ (Year) + State + error
 
 ```{r}
@@ -274,25 +321,54 @@ summary(model)
 - Yield increased by approximately 0.0073 gal/tap per year (p \< 0.001), after accounting for temperature and state.
 
 - The model explains approximately 69.7% of the variation in yield per tap (adjusted R² = 0.683).
+:::
 
+::: notes
+To test this formally, I used a multiple linear regression. Yield per tap was the response, and temperature, year, and state were the predictors.
+
+The main hypothesis was whether temperature had a statistically significant relationship with yield after accounting for year and state.
+
+The temperature coefficient was about negative 0.0036, with a p-value of about 0.0008. So for each one-degree increase in average February-through-April temperature, the model estimates a decrease of about 0.0036 gallons per tap. Since the p-value is well below 0.05. There is a statistically significant negative association.
+
+Year had a coefficient of about 0.0073, also with a p-value below 0.001. That means yield increased by about 0.0073 gallons per tap per year.
+
+Together, temperature, year, and state explain about 69.7% of the variation in yield, with an adjusted R-squared of 0.683. The overall model was also significant, with an F-statistic of 49.6 and a p-value below 0.001
 :::
 
 ## Model fit, diagnostics and additional testing
 
-::: {style="font-size: 0.75em;"}
-
+::: {style="font-size: 0.65em;"}
 **Confidence intervals:**
 
 - The 95% confidence intervals for temperature and year both exclude zero, supporting the significant associations found in the regression.
 
 **Model diagnostics:**
 
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+par(mfrow = c(2, 2))
+plot(model)
+par(mfrow = c(1, 1))
+```
+
 - Residual plots showed no major patterns suggesting problems with linearity or constant variance.
 
 - The Q-Q plot showed some departures from normality in the tails.
 
 - Three unusual observations were identified in Wisconsin, but they were within the state's observed yield range.
+:::
 
+::: notes
+The 95% confidence interval for temperature runs from about negative 0.0056 to negative 0.0015. The interval for year is entirely above zero. Neither includes zero, which is consistent with the regression results.
+
+The residual plots showed no major patterns, so linearity and constant variance look reasonable. The Q-Q plot showed some departure from normality in the tails, which is a minor limitation. Three Wisconsin observations were flagged as unusual, but they were within Wisconsin's observed range, so I kept them.
+:::
+
+## Model fit, diagnostics and additional testing (cont'd)
+
+::: {style="font-size: 0.75em;"}
 **State-specific temperature effects:**
 
 ```{r}
@@ -309,7 +385,10 @@ anova(model, model_interaction)
 - Tested whether temperature-yield relationships differed across states using an interaction model.
 
 - The interaction terms did not significantly improve model fit (F = 0.75, p = 0.610), so the simpler model with a common temperature slope was retained.
+:::
 
+::: notes
+Finally, I tested whether the temperature effect differs by state. I compared my model to one with a separate temperature slope for each state. The null hypothesis was that the slopes are the same across states. The comparison gave an F of 0.75 and a p-value of 0.61. So there's no evidence that the slopes differ, and I kept the original model.
 :::
 
 ## Conclusion
@@ -324,6 +403,16 @@ anova(model, model_interaction)
 
 - However, the cumulative difference could be more meaningful across larger operations with thousands of taps.
 
+::: notes
+Back to the research question: after accounting for year and state, February-through-April average temperature had a statistically significant negative association with yield per tap. That association didn't differ significantly across states.
+
+At the same time, yield rose over the period while temperature didn't follow a similar trend. So temperature is one factor, but does not explain the full pattern in maple syrup production.
+
+In practical terms, 0.0036 gallons per tap per degree is small, about one tablespoon. But across an operation with thousands of taps, it adds up.
+
+What I find valuable is that data can help test something producers first notice from experience.
+:::
+
 ## Limitations and future research
 
 - Seasonal average temperature may not capture the specific temperature patterns that influence sap flow.
@@ -337,6 +426,16 @@ anova(model, model_interaction)
 - Incorporate temperatures preceding the sugaring season.
 
 - Explore additional environmental and production related factors, including the economic implications of yield changes.
+
+::: notes
+There are a few limitations.
+
+Average seasonal temperature is a broad measure. It doesn't capture the timing or frequency of freeze-thaw cycles, which matter most for sap flow. The model also leaves out factors like precipitation, tree condition, and tapping practices. And because this is an observational study, it shows association, not causation.
+
+For future work, I'd look at freeze-thaw frequency and timing directly, include temperatures from before the sugaring season, and explore other environmental and production factors, including the economic impact on producers.
+
+Overall, this project found evidence of a relationship between seasonal temperature and maple syrup yield, while also showing that production depends on many interacting factors. Thank you.
+:::
 
 ## Thank you
 

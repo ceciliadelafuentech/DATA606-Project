@@ -17,6 +17,14 @@ editor: visual
 
 # Maple Syrup Yield and Sugaring Season Temperature
 
+## Abstract
+
+This study examines the relationship between February–April average temperature and maple syrup yield per tap across seven U.S. states from 2001 to 2026. Annual yield data from the USDA National Agricultural Statistics Service (NASS) were combined with statewide monthly temperature data from NOAA, producing 182 state-year observations.
+
+A multiple linear regression model was used to assess the association between average temperature and yield while accounting for differences in year and state. Average temperature had a statistically significant negative association with yield, while year had a statistically significant positive association. The model explained approximately 69.7% of the variation in yield per tap.
+
+Yield increased over the study period, while average temperatures fluctuated without a comparable long-term trend. This suggests that average temperature alone does not explain changes in maple syrup yield over time. Because this is an observational study, the findings indicate associations rather than causation. Future research incorporating freeze-thaw patterns, temperatures preceding the sugaring season, and other environmental and production-related factors could provide a more complete understanding of how climate variability relates to maple syrup production.
+
 ## Data Preparation
 
 ### Load libraries
