@@ -348,6 +348,7 @@ Together, temperature, year, and state explain about 69.7% of the variation in y
 #| echo: false
 #| warning: false
 #| message: false
+model <- lm(gal_tap ~ avg_temp + year + state, data = maple_analysis)
 par(mfrow = c(2, 2))
 plot(model)
 par(mfrow = c(1, 1))
