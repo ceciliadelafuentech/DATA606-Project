@@ -368,7 +368,6 @@ F-statistic: 49.64 on 8 and 173 DF,  p-value: &lt; 0.00000000000000022</code></p
 <p>The temperature coefficient was about negative 0.0036, with a p-value of about 0.0008. So for each one-degree increase in average February-through-April temperature, the model estimates a decrease of about 0.0036 gallons per tap. There is a statistically significant negative association. (Since the p-value is well below 0.05.)</p>
 <p>Year had a coefficient of about 0.0073, (also with a p-value below 0.001.) That means yield increased by about 0.0073 gallons per tap per year.</p>
 <p>Together, temperature, year, and state explain about 69.7% of the variation in yield.</p>
-<p>(Adjusted R-squared of 0.683. The overall model was also significant, with an F-statistic of 49.6 and a p-value below 0.001)</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -441,7 +440,7 @@ Model 2: gal_tap ~ avg_temp * state + year
 </div>
 <aside class="notes">
 <p>Finally, I tested whether temperature’s effect differs by state. My main model uses one temperature slope for all seven states, although each state can have a different baseline yield. But states have different climates, so temperature might matter more in some than in others.</p>
-<p>To check this, I compared it with an interaction model that gives each state its own temperature slope. The extra slopes didn’t significantly improve the fit, with an F of 0.75 and a p-value of 0.61.</p>
+<p>To check this, I compared it with an interaction model that gives each state its own temperature slope. The extra slopes didn’t significantly improve the fit.</p>
 <p>So I found no clear evidence that the temperature effect differs across states, and I kept the simpler model.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {

@@ -335,8 +335,6 @@ The temperature coefficient was about negative 0.0036, with a p-value of about 0
 Year had a coefficient of about 0.0073, (also with a p-value below 0.001.) That means yield increased by about 0.0073 gallons per tap per year.
 
 Together, temperature, year, and state explain about 69.7% of the variation in yield.
-
-(Adjusted R-squared of 0.683. The overall model was also significant, with an F-statistic of 49.6 and a p-value below 0.001)
 :::
 
 ## Model fit, diagnostics and additional testing
@@ -395,7 +393,7 @@ anova(model, model_interaction)
 ::: notes
 Finally, I tested whether temperature's effect differs by state. My main model uses one temperature slope for all seven states, although each state can have a different baseline yield. But states have different climates, so temperature might matter more in some than in others.
 
-To check this, I compared it with an interaction model that gives each state its own temperature slope. The extra slopes didn't significantly improve the fit, with an F of 0.75 and a p-value of 0.61.
+To check this, I compared it with an interaction model that gives each state its own temperature slope. The extra slopes didn't significantly improve the fit.
 
 So I found no clear evidence that the temperature effect differs across states, and I kept the simpler model.
 :::
